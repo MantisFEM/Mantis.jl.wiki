@@ -2,9 +2,9 @@ System matrix assembly should be done with the minimum requirements of informati
 
 # Assembly algorithm
 
-```
-FOR element_idx in element_list
+```julia
+for element_idx in element_list
     global_basis_idxs = C[element_idx, :]  # get
 
-ENDFOR
+end
 ```
