@@ -7,18 +7,18 @@ for element_idx in element_list
     # Get quadrature nodes and weights of degree p_quad
     quad_nodes, quad_weights = get_quadrature(p_quad) 
     
-    # Get the indices and number of the global basis present in the element element_idx
-    active_basis_idxs = basis.active_basis(element_idx)  
-    n_active_basis = basis.n_active_basis(element_idx)
+    # Get the indices and number of global bases present in the element element_idx
+    active_bases_idxs = basis.active_bases(element_idx)  
+    n_active_bases = basis.n_active_bases(element_idx)
     
-    # Evaluate the active basis at the element element_idx
+    # Evaluate the active bases at the element element_idx
     active_basis_eval = basis.evaluate(element_idx, quad_nodes)  
     
-    # Compute all cross inner products between the active basis
+    # Compute all cross inner products between the active bases
     # (\varphi_{i}, \varphi_{j})_{\Omega_{element_idx}}
-    for active_basis_idx_l in range(1, n_active_basis)
-       for active_basis_idx_r in range(1, n_active_basis)
-          S[active_basis_idxs[active_basis_idx_l], active_basis_idxs[active_basis_idx_r]] = (active_basis_eval[active_basis_idx_l, :] * active_basis_eval[active_basis_idx_r, :] * quad_weights).sum()
+    for active_bases_idx_l in range(1, n_active_bases)
+       for active_bases_idx_r in range(1, n_active_bases)
+          S[active_bases_idxs[active_bases_idx_l], active_bases_idxs[active_bases_idx_r]] = (active_bases_eval[active_bases_idx_l, :] * active_bases_eval[active_bases_idx_r, :] * quad_weights).sum()
        end
     end
 end
