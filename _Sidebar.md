@@ -1,1 +1,5 @@
 * [Home](https://github.com/FEMtastic/FEMtastic.jl/wiki/Home)
+* [Code structure](https://github.com/FEMtastic/FEMtastic.jl/wiki/Code-structure)
+* [Code conventions](https://github.com/FEMtastic/FEMtastic.jl/wiki/Code-conventions)
+   * [Naming conventions](https://github.com/FEMtastic/FEMtastic.jl/wiki/Naming-conventions)
+   * [Standard variables](https://github.com/FEMtastic/FEMtastic.jl/wiki/Standard-variables)
