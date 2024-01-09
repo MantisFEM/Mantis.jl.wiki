@@ -2,7 +2,7 @@
 
 ```mermaid
 classDiagram
-    not for Basis "evaluate_hodge evaluates the Hodge-* of the basis."
+    note for Basis "evaluate_hodge evaluates the Hodge-* of the basis."
     class Basis{
         +Int p
         +Int dimension
