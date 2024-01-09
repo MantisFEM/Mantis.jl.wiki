@@ -6,7 +6,7 @@ classDiagram
         +Int p
         +Int dimension
         +evaluate(Int element_idx, Vector(Float64, dimension) x)
-        +active_bases()
+        +active_bases(Int element_idx)
     }
     
 ```
