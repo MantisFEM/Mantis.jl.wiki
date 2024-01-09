@@ -4,4 +4,7 @@ System matrix assembly should be done with the minimum requirements of informati
 
 ```
 FOR element_idx in element_list
+    global_basis_idxs = C[element_idx, :]  # get
+
+ENDFOR
 ```
