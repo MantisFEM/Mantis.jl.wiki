@@ -1,5 +1,6 @@
 * [Home](https://github.com/FEMtastic/FEMtastic.jl/wiki/Home)
 * [Code structure](https://github.com/FEMtastic/FEMtastic.jl/wiki/Code-structure)
+   * [Assembly](https://github.com/FEMtastic/FEMtastic.jl/wiki/Code-structure:-Assembly)
 * [Code conventions](https://github.com/FEMtastic/FEMtastic.jl/wiki/Code-conventions)
-   * [Naming conventions](https://github.com/FEMtastic/FEMtastic.jl/wiki/Naming-conventions)
-   * [Standard variables](https://github.com/FEMtastic/FEMtastic.jl/wiki/Standard-variables)
+   * [Naming conventions](https://github.com/FEMtastic/FEMtastic.jl/wiki/Code-conventions:-Naming-conventions)
+   * [Standard variables](https://github.com/FEMtastic/FEMtastic.jl/wiki/Code-conventions:-Standard-variables)
