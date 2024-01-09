@@ -4,8 +4,9 @@
 classDiagram
     class Basis{
         +Int p
-        +evaluate()
-        +quack(Int element_idx, Float64 x)
+        +Int dimension
+        +evaluate(Int element_idx, Vector{Float64, dimension} x)
+        +active_bases()
     }
     
 ```
