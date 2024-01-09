@@ -8,8 +8,8 @@ for element_idx in element_list
     quad_nodes, quad_weights = get_quadrature(p_quad) 
     
     # Get the indices and number of the global basis present in the element element_idx
-    active_basis_idxs = basis.get_active_basis(element_idx)  
-    n_active_basis = basis.get_n_active_basis(element_idx)
+    active_basis_idxs = basis.active_basis(element_idx)  
+    n_active_basis = basis.n_active_basis(element_idx)
     
     # Evaluate the active basis at the element element_idx
     basis_in_element = basis.evaluate(element_idx, quad_nodes)  
