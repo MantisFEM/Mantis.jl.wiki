@@ -29,3 +29,9 @@ end
 * This algorithm does not include the mapping. How do we wish to treat that?
    * Do we implement that in the Assembly function?
    * Or do we construct wedge and star operators and use that? If we add these two operators then we can use line in the algorithm. Is this efficient? To compute a star we need to know at which points the function was computed. Otherwise we cannot evaluate the mapping and the Jacobians. Then we need have an evaluate_hodge function for each bases.
+
+* We need different, but similar, algorithms for different assemblies
+   * Mass matrix assembly
+   * Stiffness matrix assembly
+   * Forcing term assembly
+   * Nonlinear terms assembly (and other different terms)
