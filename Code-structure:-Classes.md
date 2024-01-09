@@ -5,7 +5,7 @@ classDiagram
     class Basis{
         +Int p
         +Int dimension
-        +evaluate(Int element_idx, \{\} x)
+        +evaluate(Int element_idx, Vector(Float64, dimension) x)
         +active_bases()
     }
     
