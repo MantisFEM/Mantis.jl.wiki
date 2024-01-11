@@ -36,3 +36,5 @@ end
    * Stiffness matrix assembly
    * Forcing term assembly
    * Nonlinear terms assembly (and other different terms)
+
+* The basis needs to include its rank (k-form) so that we can compute wedges between different k-forms. 
