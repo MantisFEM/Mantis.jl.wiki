@@ -8,7 +8,7 @@ for element_idx in element_list
     # (\varphi_{i}, \varphi_{j})_{\Omega_{element_idx}}
 
     # Use the element assembler to compute the local evaluation of the bilinear form
-    active_bases, n_active_bases, S_local = element_assembler(element)
+    active_bases, n_active_bases, S_local = element_assembly(bilinear_form, element)
 
     # Populate the index vector and value vector of the sparse matrix representing the bilinear form
     for active_bases_idx_l in range(1, n_active_bases)
