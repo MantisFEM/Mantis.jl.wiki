@@ -16,7 +16,7 @@ Julia does have a style guide (see [Style Guide · The Julia Language](https://d
 	4. Type
 	5. Input not being mutated
 	6. Key
-	7. Valued
+	7. Value
 	8. Everything else (but not 9 and 10)
 	9. Varargs
 	10. Keyword arguments (it's mandatory to put them last)
