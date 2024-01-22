@@ -3,7 +3,7 @@ Julia does have a style guide (see [Style Guide · The Julia Language](https://d
 ## From the style guide
 - Indent with 4 spaces.
 - Append `!` to function names that modify their argument(s).
-* - Functions that modify their arguments(s) also return that variable for convenience.
+        - Functions that modify their arguments(s) also return that variable for convenience.
 - Prefer exported methods over direct field access.
 - Use the naming conventions from base (these can be ambiguous!): [Style Guide · The Julia Language](https://docs.julialang.org/en/v1/manual/style-guide/#Use-naming-conventions-consistent-with-Julia-base/)
 	- Modules and type names use capitalization and camel case (or UpperCamelCase): `module SparseArrays`, `struct UnitRange`.
