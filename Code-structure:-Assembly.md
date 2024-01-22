@@ -4,25 +4,25 @@ System matrix assembly should be done with the minimum requirements of informati
 
 ```julia
 for element_idx in element_list
-    # Get quadrature nodes and weights of degree p_quad
-    quad_nodes, quad_weights = get_quadrature(p_quad) 
-    
-    # Get the indices and number of global bases present in the element element_idx
-    active_bases_idxs = active_bases(basis, element_idx)  
-    n_active_bases = n_active_bases(basis, element_idx)
-    
-    # Evaluate the active bases at the element element_idx
-    active_bases_eval = evaluate(basis, element_idx, quad_nodes)
-    active_bases_hodge_eval = evaluate_hodge(basis, element_idx, quad_nodes)
-    
     # Compute all cross inner products between the active bases
     # (\varphi_{i}, \varphi_{j})_{\Omega_{element_idx}}
+
+    # Use the element assembler to compute the local evaluation of the bilinear form
+    active_bases, n_active_bases, S_local = element_assembler(element)
+
+    # Populate the index vector and value vector of the sparse matrix representing the bilinear form
     for active_bases_idx_l in range(1, n_active_bases)
        for active_bases_idx_r in range(1, n_active_bases)
-          S[active_bases_idxs[active_bases_idx_l], active_bases_idxs[active_bases_idx_r]] = (wedge(active_bases_eval[active_bases_idx_l, :],  active_bases_hodge_eval[active_bases_idx_r, :]) * quad_weights).sum()
+          S_i_idx[data_idx] = active_bases_idxs[active_bases_idx_l]
+          S_j_idx[data_idx] = active_bases_idxs[active_bases_idx_r]
+          S_values[data_idx] = S_local[active_bases_idx_l, active_bases_idx_r]
        end
     end
 end
+
+# Assemble the sparse matrix
+S = sparse(S_i_idx, S_j_idx, S_values)
+
 ```
 
 # Open topics
