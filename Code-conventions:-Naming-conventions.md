@@ -49,7 +49,11 @@ Julia does have a style guide (see [Style Guide · The Julia Language](https://d
 
 Compute the Bar index between `x` and `y`. 
 
-If `y` is unspecified, compute the Bar index between all pairs of columns of `x`. 
+If `y` is unspecified, compute the Bar index between all pairs of columns of `x`.
+
+# Arguments
+- `n::Integer`: the number of elements to compute.
+- `dim::Integer=1`: the dimensions along which to perform the computation.
 
 # Examples 
 ```julia-repl
