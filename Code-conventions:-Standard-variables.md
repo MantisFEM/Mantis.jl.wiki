@@ -60,16 +60,9 @@
 
 ### Assembly
 
-| Variable   | Type      |
-|------------|-----------|
-| p_quad | Vector{Int} |
-| get_quadrature | Function |
-| quad_nodes | Array{Float64} |
-| quad_weights | Array{Float64} |
-| active_bases | Function |
-| active_bases_idxs | Vector{Int} |
-| n_active_bases | Int |
-| evaluate | Function |
-| active_bases_eval | Array{Float64} |
-| evaluate_hodge | Function |
-| active_bases_hodge_eval | Array{Float64} |
+| Variable   | Type      | Description |
+|------------|-----------| -----------|
+| element_list | Vector{Element} | Contains all the Element structures |
+| element_idx | Int | Index of the current element in element_list |
+| element_assembly | Function | Computes the local evaluation of the bilinear form |
+| NOT FINISHED | NOT FINISHED | NOT FINISHED |
