@@ -1,4 +1,5 @@
 ### Problem information
+
 | Variable   | Type      | Description |
 |------------|-----------| -----------|
 | boundary_conditions | Vector{Function} | Describes the boundary conditions of the PDE in the form of functions |
@@ -13,6 +14,7 @@
 |n_plot | Int | Number of points to be used for plotting |
 
 ### Reference Data
+
 | Variable   | Type      | Description |
 |------------|-----------| -----------|
 | quad_nodes | Array{Float64} | Evaluation of the quadrature points |
@@ -36,7 +38,6 @@
 
 ### Geometry
 
-
 | Variable   | Type      | Description |
 |------------|-----------| -----------|
 | points_map | Array{Float64} | Mapping of the reference element quadrature notes to each element |
@@ -47,20 +48,18 @@
 
 ### Finite Element Space
 
-| Variable   | Type      |
-|------------|-----------|
-| p | Vector{Int} |
-| k | Vector{Int} |
-| x_dimension | Int |
-| y_dimension | Int |
-| dimension | Int |
-| extraction_coefficients | Array{Float64} |
-| basis_support | Array{Float64} |
-| boundary_functions | Vector{Function} |
-| create_FESpace | Function |
-| FESpace | Structure |
+| Variable   | Type      | Description |
+|------------|-----------| -----------|
+| axis_dimension | Vector{Int} | Dimension of the finite element space in each axis |
+| dimension | Int | Dimension of the finite element space |
+| extraction_coefficients | Array{Float64} | Coefficients determining the combination of basis functions on each element |
+| basis_support | Array{Float64} | Stores the basis functions supported on each element |
+| boundary_functions | Vector{Function} | Stores functions supported on the boundary of the domain |
+| create_FESpace | Function | Creates structure with the previous finite element space data |
+| FESpace | Structure | Contains the previous finite element space data |
 
 ### Assembly
+
 | Variable   | Type      |
 |------------|-----------|
 | p_quad | Vector{Int} |
