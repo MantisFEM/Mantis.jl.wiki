@@ -1,1 +1,9 @@
-NOT FINISHED
+All abbreviations can be suffixed with an 's' to create the plural, unless otherwise mentioned.
+
+| Abbreviation | Meaning |
+| --- | --- |
+| ref | reference |
+| quad | quadrature |
+| n | number |
+| idx | index |
+| der | derivative |
