@@ -5,3 +5,4 @@
 * [Code conventions](https://github.com/FEMtastic/FEMtastic.jl/wiki/Code-conventions)
    * [Naming conventions](https://github.com/FEMtastic/FEMtastic.jl/wiki/Code-conventions:-Naming-conventions)
    * [Standard variables](https://github.com/FEMtastic/FEMtastic.jl/wiki/Code-conventions:-Standard-variables)
+   * [Common abbreviations](https://github.com/FEMtastic/FEMtastic.jl/wiki/Code-conventions:-Common-abbreviations)
