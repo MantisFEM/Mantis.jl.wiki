@@ -8,3 +8,4 @@ The abbreviations below can be suffixed with an 's' to create the plural, unless
 | idx | index |
 | der | derivative |
 | fe | finite element |
+| eval | evaluation |
