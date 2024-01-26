@@ -7,3 +7,4 @@ The abbreviations below can be suffixed with an 's' to create the plural, unless
 | n | number |
 | idx | index |
 | der | derivative |
+| fe | finite element |
