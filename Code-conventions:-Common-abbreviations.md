@@ -1,4 +1,4 @@
-All abbreviations can be suffixed with an 's' to create the plural, unless otherwise mentioned.
+The abbreviations below can be suffixed with an 's' to create the plural, unless otherwise mentioned.
 
 | Abbreviation | Meaning |
 | --- | --- |
