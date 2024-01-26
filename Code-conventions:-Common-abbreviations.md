@@ -10,3 +10,4 @@ The abbreviations below can be suffixed with an 's' to create the plural, unless
 | fe | finite element |
 | eval | evaluation |
 | el | element |
+| inv | inverse |
