@@ -43,11 +43,12 @@ classDiagram
         
     }
 
-    note for Geometry "patchwise-discontinuous\n FEFunctions that define geometry"
+    note for Geometry "globally C0\n single-level FEFields\n that define geometry"
     Geometry ..|> HierarchicalFE
     class Geometry{
-        +Discontinuous hierarchical FE space
+        +C0 single-level FE space
         +Geometry control points
+        +mappings, jacobians, second-fundamental form, ...
     }
         
 ```
