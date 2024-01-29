@@ -2,7 +2,9 @@ System matrix assembly should be done with the minimum requirements of informati
 
 # Assembly algorithm for bilinear forms
 * `mixed_space`: `MixedSpace` containing `n` `FESpaces`.
-* `S_local`: `n x n` local matrices corresponding to the terms relating two pairs of spaces in `mixed_space`, for example, for the mixed Poisson equation `n = 2` (a 2-form $q^{(2)}$ and a 3-form $\phi^{(3)}$). We will have a local dense matrix block $S^{11}_{\mathrm{local}} = [\langle\epsilon^{(2)}_i, \epsilon^{(2)}_j\rangle]$, $S^{12}_{\mathrm{local}} = [\langle\nabla\cdot\epsilon^{(2)}_i, \epsilon^{(3)}_j\rangle]$
+* `S_local`: `n x n` local matrices corresponding to the terms relating two pairs of spaces in `mixed_space`, for example, for the mixed Poisson equation `n = 2` (a 2-form $q^{(2)}$ and a 3-form $\phi^{(3)}$). We will have a local dense matrix blocks $S^{11} = [\langle\epsilon^{(2)}_i, \epsilon^{(2)}_j\rangle]$, $S^{12} = [-\langle\nabla\cdot\epsilon^{(2)}_i, \epsilon^{(3)}_j\rangle]$, $S^{21} = [\langle\epsilon^{(3)}_i, \nabla\cdot\epsilon^{(2)}_j\rangle]$, $S^{22} = [0]$.
+* `dof_offset`: each `FESpace` in a `MixedFEMSpace` has a dof_offset specifying where in the system matrix its degrees of freedom should start. This vector contains the offsets for each of the spaces in `mixed_space`.
+* `n_spaces`: the number of spaces making up `mixed_space`.
 
 ```julia
 # Assemble the sparse matrix
@@ -13,11 +15,11 @@ for element_idx in element_list
     # (\varphi_{i}, \varphi_{j})_{\Omega_{element_idx}}
 
     # Use the element assembler to compute the local evaluation of the bilinear form
-    active_bases, spaces, dof_offset, S_local = element_assembly(element_idx, mixed_space, data_fields)
+    active_bases, n_spaces, dof_offset, S_local = element_assembly(element_idx, mixed_space, data_fields)
 
     # Populate the index vector and value vector of the sparse matrix representing the bilinear form
-    for space_l in active_spaces
-        for space_r in active_spaces
+    for space_l in range(1, n_spaces)
+        for space_r in range(1, n_spaces)
             if !isnothing(S_local(space_l, space_r))
                 for (base_l_idx, base_l) in enumerate(active_bases), (base_r_idx, base_r) in enumerate(active_bases)
                     S_i_idx[data_idx] = base_l + space_l * dof_offset[space_l]  # for a mixed space we need to offset the indexing of the dofs
