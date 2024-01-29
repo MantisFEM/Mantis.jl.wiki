@@ -11,3 +11,4 @@ The abbreviations below can be suffixed with an 's' to create the plural, unless
 | eval | evaluation |
 | el | element |
 | inv | inverse |
+| geo | geometry | 
