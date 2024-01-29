@@ -55,10 +55,23 @@ classDiagram
 # Forms: e.g., linear, bilinear
 ```mermaid
 classDiagram
+    note for MixedSpace "A MixedSpace is a collection of \n FESpaces in a specific order for \n solving Mixed FEM problems or \n systems of PDEs with multiple fields."
     class MixedSpace{
     }
 
+    note for FESpace "A FESpace is an abstract class that\n defines a function space, aggregates local Basis with\n extraction coefficients, and is defined over a mesh."
     class FESpace {
+       <<abstract>>
+    }
+
+    note for FormSpace "A FormSpace is a FESpace for representing \n the different types of form spaces."
+    class FormSpace {
+       <<abstract>>
+    }
+ 
+    note for ScalarFormSpace "A ScalarFormSpace is a FESpace for representing \n the scalar form spaces like n-form spaces."
+    class ScalarFormSpace {
+       <<abstract>>
     }
     
     class ZeroFormSpace{
@@ -72,8 +85,10 @@ classDiagram
 
     class ThreeFormSpace{
     }
-
+ 
+    note for Field "A Field is a space dependent quantity,\nwhich can be evaluated at different points in space."
     class Field {
+       <<abstract>>
     }
 
     class FEField{
@@ -85,16 +100,24 @@ classDiagram
     class Basis{
     }
 
+    class Mesh{
+    }
+
     
     
     MixedSpace *-- FESpace : composed of
+    
+    FESpace <|-- FormSpace : is
 
-    FESpace <|-- ZeroFormSpace : is
-    FESpace <|-- OneFormSpace
-    FESpace <|-- TwoFormSpace
-    FESpace <|-- ThreeFormSpace
+    FormSpace <|-- ScalarFormSpace : is
+
+    ScalarFormSpace <|-- ZeroFormSpace : is
+    ScalarFormSpace <|-- OneFormSpace
+    ScalarFormSpace <|-- TwoFormSpace
+    ScalarFormSpace <|-- ThreeFormSpace
 
     FESpace *-- Basis
+    FESpace *-- Mesh
 
     Field <|-- FEField : is
     Field <|-- ExpressionField : is
