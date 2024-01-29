@@ -51,3 +51,54 @@ classDiagram
     }
         
 ```
+
+# Forms: e.g., linear, bilinear
+```mermaid
+classDiagram
+    class MixedSpace{
+    }
+
+    class FESpace {
+    }
+    
+    class ZeroFormSpace{
+    }
+
+    class OneFormSpace{
+    }
+
+    class TwoFormSpace{
+    }
+
+    class ThreeFormSpace{
+    }
+
+    class Field {
+    }
+
+    class FEField{
+    }
+    
+    class ExpressionField{
+    }
+
+    class Basis{
+    }
+
+    
+    
+    MixedSpace *-- FESpace : composed of
+
+    FESpace <|-- ZeroFormSpace : is
+    FESpace <|-- OneFormSpace
+    FESpace <|-- TwoFormSpace
+    FESpace <|-- ThreeFormSpace
+
+    FESpace *-- Basis
+
+    Field <|-- FEField : is
+    Field <|-- ExpressionField : is
+
+    FEField *-- FESpace : composed of
+    
+```
