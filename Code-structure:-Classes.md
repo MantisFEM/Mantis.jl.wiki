@@ -129,3 +129,18 @@ classDiagram
     FEField *-- FESpace : composed of
     
 ```
+
+# Pointwise wedge and hodge evaluators that can be combined to evaluate complex expressions (inner products, etc.)
+
+```mermaid
+classDiagram
+    note for Wedge "takes a k-form and j-form and returns their pointwise wedge product"
+    class Wedge{
+
+    }
+
+    note for Hodge "takes a k-form and returns its pointwise hodge product"
+    class Hodge{
+
+    }
+```
