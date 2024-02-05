@@ -18,15 +18,14 @@ for element_idx in element_list
     active_bases, n_spaces, dof_offset, S_local = element_assembly(element_idx, mixed_space, data_fields)
 
     # Populate the index vector and value vector of the sparse matrix representing the bilinear form
-    for space_l in range(1, n_spaces)
-        for space_r in range(1, n_spaces)
-            if !isnothing(S_local(space_l, space_r))
-                for (base_l_idx, base_l) in enumerate(active_bases), (base_r_idx, base_r) in enumerate(active_bases)
-                    S_i_idx[data_idx] = base_l + space_l * dof_offset[space_l]  # for a mixed space we need to offset the indexing of the dofs
-                    S_j_idx[data_idx] = base_r + space_r * dof_offset[space_r]
-                    S_values[data_idx] = S_local[base_l_idx, base_r_idx, space_l, space_r]  # need to check best indexing, but we need to index the different local matrices that come up from the interaction between the different spaces
-                end
-            end
+    for space_l in 1:n_spaces, space_r in 1:n_spaces
+        if isnothing(S_local(space_l, space_r))
+            continue
+        end
+        for (base_l_idx, base_l) in enumerate(active_bases), (base_r_idx, base_r) in enumerate(active_bases)
+            S_i_idx[data_idx] = base_l + space_l * dof_offset[space_l]  # for a mixed space we need to offset the indexing of the dofs
+            S_j_idx[data_idx] = base_r + space_r * dof_offset[space_r]
+            S_values[data_idx] = S_local[base_l_idx, base_r_idx, space_l, space_r]  # need to check best indexing, but we need to index the different local matrices that come up from the interaction between the different spaces
         end
     end
 end
