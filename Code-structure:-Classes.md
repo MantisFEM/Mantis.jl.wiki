@@ -13,6 +13,12 @@ classDiagram
         +n_active_bases(Int element_idx) Int
     }
 
+    class LocalMultivariateBasis{
+        +Vector p
+        +Int rank
+        +evaluate(Points eval_nodes)
+    }
+
     note for LocalUnivariateBasis "evaluate computes both 0- and 1-form basis functions for given eval nodes"
     class LocalUnivariateBasis{
         +Int p
