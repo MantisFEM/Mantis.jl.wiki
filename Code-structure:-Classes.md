@@ -16,9 +16,9 @@ classDiagram
     note for LocalUnivariateBasis "evaluate computes both 0- and 1-form basis functions for given eval nodes"
     class LocalUnivariateBasis{
         +Int p
-        +Vector eval_nodes
-        +Bool flag_quad_nodes
-        +evaluate(Vector(Float64) eval_nodes, Bool flag_quad_nodes)
+        +QPoints eval_nodes
+        +evaluate(Points eval_nodes)
+        +evaluate(QPoints eval_nodes) # saves the computed basis and quadrature points for reuse
     }
 
 ```
