@@ -2,6 +2,7 @@
 
 ```mermaid
 classDiagram
+    note for LocalMultivariateBasis "returns basis for forms of given rank"
     class LocalMultivariateBasis{
         +Vector p
         +Int rank
@@ -19,10 +20,9 @@ classDiagram
         +n_active_bases(Int element_idx) Int
     }
 
-    note for LocalUnivariateBasis "for a specific form of rank = 0, 1"
+    note for LocalUnivariateBasis "scalar functions"
     class LocalUnivariateBasis{
         +Int p
-        +Int rank
         +evaluate(Points eval_nodes)
         +evaluate(QPoints eval_nodes) # saves the computed basis and quadrature points for reuse
     }
