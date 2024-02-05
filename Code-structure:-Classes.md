@@ -19,9 +19,10 @@ classDiagram
         +n_active_bases(Int element_idx) Int
     }
 
-    note for LocalUnivariateBasis "evaluate computes both 0- and 1-form basis functions for given eval nodes"
+    note for LocalUnivariateBasis "for a specific form of rank = 0, 1"
     class LocalUnivariateBasis{
         +Int p
+        +Int rank
         +evaluate(Points eval_nodes)
         +evaluate(QPoints eval_nodes) # saves the computed basis and quadrature points for reuse
     }
