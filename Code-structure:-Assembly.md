@@ -7,8 +7,6 @@ System matrix assembly should be done with the minimum requirements of informati
 * `n_spaces`: the number of spaces making up `mixed_space`.
 
 ```julia
-# Assemble the sparse matrix
-S = sparse(S_i_idx, S_j_idx, S_values)
 
 for element_idx in element_list
     # Compute all cross inner products between the active bases
