@@ -136,5 +136,3 @@ classDiagram
     FEField *-- FESpace : composed of
     
 ```
-
-# Pointwise wedge and hodge evaluators that can be combined to evaluate complex expressions (inner products, etc.)
