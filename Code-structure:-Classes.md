@@ -142,8 +142,6 @@ classDiagram
 
     }
 
-    note for Hodge "takes a k-form and returns its pointwise hodge product"
-    class Hodge{
-
-    }
+    note for Hodge "takes a k-form and returns its pointwise hodge operator,"
+    function Hodge(k-form, metric)
 ```
