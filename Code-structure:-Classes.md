@@ -77,8 +77,8 @@ classDiagram
     }
  
     note for ScalarFormSpace "A ScalarFormSpace is a FESpace for representing \n the scalar form spaces like n-form spaces."
-    note for ScalarFormSpace "Hodge is a function that takes a k-form evaluated at some points and a metric evaluated at the same points"
-    note for ScalarFormSpace "Wedge is a function that takes a k-form evaluated at some points and another j-form evaluated at the same points"
+    note for ScalarFormSpace "Hodge is a function that takes a k-form \n evaluated at some points and a metric \n evaluated at the same points"
+    note for ScalarFormSpace "Wedge is a function that takes a k-form \n evaluated at some points and another j-form \n evaluated at the same points"
     class ScalarFormSpace {
        <<abstract>>
        +Hodge(k-form, metric)
