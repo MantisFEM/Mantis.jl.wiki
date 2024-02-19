@@ -77,8 +77,12 @@ classDiagram
     }
  
     note for ScalarFormSpace "A ScalarFormSpace is a FESpace for representing \n the scalar form spaces like n-form spaces."
+    note for ScalarFormSpace "Hodge is a function that takes a k-form evaluated at some points and a metric evaluated at the same points"
+    note for ScalarFormSpace "Wedge is a function that takes a k-form evaluated at some points and another j-form evaluated at the same points"
     class ScalarFormSpace {
        <<abstract>>
+       +Hodge(k-form, metric)
+       +Wedge(k-form, j-form)
     }
     
     class ZeroFormSpace{
@@ -134,14 +138,3 @@ classDiagram
 ```
 
 # Pointwise wedge and hodge evaluators that can be combined to evaluate complex expressions (inner products, etc.)
-
-```mermaid
-classDiagram
-    note for Wedge "takes a k-form and j-form and returns their pointwise wedge product"
-    class Wedge{
-
-    }
-
-    note for Hodge "takes a k-form and returns its pointwise hodge operator,"
-    function Hodge(k-form, metric)
-```
