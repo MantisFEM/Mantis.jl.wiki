@@ -24,7 +24,10 @@ classDiagram
 classDiagram
     note for PatchTopology "half-edge/half-face data structure\n storing the coarsest quad/hex\n patch connectivity"
     class PatchTopology{
-        +Halfedge or Halfface data for patch connectivity
+        +[MeshCore.IncRel](https://petrkryslucsd.github.io/MeshCore.jl/dev/man/reference.html#MeshCore.IncRel) IncidenceRelation_3_0
+        +IncidenceRelation_3_1
+        +IncidenceRelation_3_2
+        +PatchTopology(IncidenceRelation_3_0)
     }
 
     note for SingleLevelMesh "patch-wise tensor-product\n conforming quad/hex mesh\n built on given patch topology"
