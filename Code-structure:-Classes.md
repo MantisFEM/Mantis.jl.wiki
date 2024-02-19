@@ -27,7 +27,7 @@ classDiagram
         +MeshCore.IncRel IncidenceRelation_3_0
         +MeshCore.IncRelIncidenceRelation_3_1
         +MeshCore.IncRelIncidenceRelation_3_2
-        +PatchTopology(Array Int, 2 cells, ArrayFloat, 2 vertices)
+        +PatchTopology(Array(Int, 2) cells, Array(Float, 2) vertices)
     }
 
     note for SingleLevelMesh "patch-wise tensor-product\n conforming quad/hex mesh\n built on given patch topology"
